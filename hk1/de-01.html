@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<title>Đề ôn tập Học kỳ 1 — Số 01 — Toán 5 KNTT</title>
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-soft: #f0fdfa;
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --orange-soft: #fff7ed;
+    --bg: #fffdf7;
+    --ink: #1e293b;
+    --muted: #475569;
+    --card: #ffffff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: linear-gradient(180deg, #ecfeff 0%, #fffdf7 260px, #fffdf7 100%);
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #ccfbf1;
+    padding: 12px 18px;
+  }
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border: 2px solid #99f6e4;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .back-btn:hover { background: #ccfbf1; }
+  .teacher-badge {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #f97316 140%);
+    color: #fff;
+    border-radius: 26px;
+    padding: 28px 26px;
+    box-shadow: 0 14px 32px rgba(13, 148, 136, 0.18);
+    margin-bottom: 22px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.25;
+    font-weight: 900;
+  }
+  .hero p { margin: 0; font-size: 17px; opacity: 0.96; }
+  .timer-bar {
+    background: #fff;
+    border: 2px solid #fed7aa;
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.08);
+  }
+  .timer-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--orange-dark);
+  }
+  .timer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 20px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+  }
+  .btn-teal {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+  }
+  .btn-soft { background: #f1f5f9; color: #334155; }
+  .video-card {
+    background: #fff;
+    border: 2px solid #bae6fd;
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 22px rgba(2, 132, 199, 0.08);
+  }
+  .video-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .video-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #0369a1;
+  }
+  .video-ext {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    margin: 28px 0 16px;
+    flex-wrap: wrap;
+  }
+  .section-pill {
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .q-card, .essay-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  }
+  .q-card.correct { border-color: #22c55e; background: #f0fdf4; }
+  .q-card.wrong { border-color: #ef4444; background: #fef2f2; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    background: var(--teal);
+    color: #fff;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 16px;
+  }
+  .q-pts { color: var(--muted); font-weight: 700; font-size: 15px; }
+  .q-body { font-size: 18.5px; font-weight: 700; margin-bottom: 14px; }
+  .opts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 17.5px;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .opt-btn input { display: none; }
+  .opt-btn:has(input:checked) {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+  }
+  .opt-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .opt-btn:has(input:checked) .opt-badge { background: var(--orange); color: #fff; }
+  .opt-btn.is-right { border-color: #16a34a !important; background: #dcfce7 !important; }
+  .opt-btn.is-right .opt-badge { background: #16a34a !important; color: #fff !important; }
+  .opt-btn.is-wrong { border-color: #dc2626 !important; background: #fee2e2 !important; }
+  .opt-btn.is-wrong .opt-badge { background: #dc2626 !important; color: #fff !important; }
+  .q-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 16.5px;
+    background: #ffffff;
+    border-left: 5px solid var(--teal);
+  }
+  .grade-panel {
+    background: linear-gradient(135deg, #fff7ed, #f0fdfa);
+    border: 2px solid #99f6e4;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0 28px;
+  }
+  .score-box {
+    display: none;
+    margin-top: 14px;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--teal-dark);
+  }
+  .essay-title {
+    font-size: 19.5px;
+    font-weight: 900;
+    color: var(--orange-dark);
+    margin-bottom: 10px;
+  }
+  .essay-prompt { font-size: 18px; margin-bottom: 14px; }
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+    background: #f8fafc;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+  .btn-sol {
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 800;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border: 2px solid #5eead4;
+    padding: 10px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .btn-sol:hover { background: #ccfbf1; }
+  .sol-box {
+    display: none;
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 16px;
+    font-size: 17.5px;
+  }
+  .sol-label { font-weight: 900; color: #b45309; margin-bottom: 6px; }
+  .nav-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  footer {
+    text-align: center;
+    padding: 26px 16px;
+    color: var(--muted);
+    font-size: 15.5px;
+    border-top: 2px solid #e2e8f0;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-btn" href="../index.html">🏠 Trang chủ Toán 5</a>
+      <span class="teacher-badge">GV: Phạm Duy Tùng</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-tag">🌟 Toán 5 — Kết nối tri thức • Chuẩn TB 7577/TB-SGDĐT • 40 phút</div>
+      <h1>Đề ôn tập Học kỳ 1 — Số 01</h1>
+      <p>Chuẩn TB 7577/TB-SGDĐT Thanh Hóa • Diện tích TP. Thanh Hóa, ruộng rau hình thang, hình trái tim ghép hình tròn</p>
+    </header>
+
+    <div class="timer-bar">
+      <div class="timer-display">⏰ <span id="timer-text">40:00</span></div>
+      <div class="timer-actions">
+        <button type="button" class="btn btn-teal" id="btn-start" onclick="startTimer()">▶ Bắt đầu tính giờ</button>
+        <button type="button" class="btn btn-soft" onclick="pauseTimer()">⏸ Tạm dừng</button>
+        <button type="button" class="btn btn-soft" onclick="resetExam()">🔄 Làm lại từ đầu</button>
+      </div>
+    </div>
+
+    
+    <div class="video-card">
+      <div class="video-head">
+        <div class="video-title">🎬 Video thầy hướng dẫn chữa Đề số 01</div>
+        <a class="video-ext" href="https://drive.google.com/file/d/18-UraVIpHoaHiFKA1ent30MYdnwTt2qF/view" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/18-UraVIpHoaHiFKA1ent30MYdnwTt2qF/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <h2 class="section-title">📝 Phần I. Trắc nghiệm <span class="section-pill">4,0 điểm • 8 câu × 0,5đ</span></h2>
+    
+        <div class="q-card" id="qcard-1">
+          <div class="q-head">
+            <span class="q-num">Câu 1</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Hỗn số $5\dfrac{6}{25}$ viết dưới dạng số thập phân là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-1-0"><input type="radio" name="q1" value="0"><span class="opt-badge">A</span><span class="opt-text">$5{,}625$</span></label><label class="opt-btn" id="opt-1-1"><input type="radio" name="q1" value="1"><span class="opt-badge">B</span><span class="opt-text">$5{,}25$</span></label><label class="opt-btn" id="opt-1-2"><input type="radio" name="q1" value="2"><span class="opt-badge">C</span><span class="opt-text">$5{,}24$</span></label><label class="opt-btn" id="opt-1-3"><input type="radio" name="q1" value="3"><span class="opt-badge">D</span><span class="opt-text">$5{,}024$</span></label></div>
+          <div class="q-feedback" id="fb-1"></div>
+        </div>
+        <div class="q-card" id="qcard-2">
+          <div class="q-head">
+            <span class="q-num">Câu 2</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Làm tròn số thập phân $87{,}940$ đến số tự nhiên gần nhất thì được:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-2-0"><input type="radio" name="q2" value="0"><span class="opt-badge">A</span><span class="opt-text">$87$</span></label><label class="opt-btn" id="opt-2-1"><input type="radio" name="q2" value="1"><span class="opt-badge">B</span><span class="opt-text">$88$</span></label><label class="opt-btn" id="opt-2-2"><input type="radio" name="q2" value="2"><span class="opt-badge">C</span><span class="opt-text">$89$</span></label><label class="opt-btn" id="opt-2-3"><input type="radio" name="q2" value="3"><span class="opt-badge">D</span><span class="opt-text">$90$</span></label></div>
+          <div class="q-feedback" id="fb-2"></div>
+        </div>
+        <div class="q-card" id="qcard-3">
+          <div class="q-head">
+            <span class="q-num">Câu 3</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Từ ngày 01/01/2025, sau khi sáp nhập huyện Đông Sơn, thành phố Thanh Hóa có diện tích tự nhiên là $228{,}22\text{ km}^2$. Số đo diện tích đó tính theo đơn vị héc-ta là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-3-0"><input type="radio" name="q3" value="0"><span class="opt-badge">A</span><span class="opt-text">$22{,}822\text{ ha}$</span></label><label class="opt-btn" id="opt-3-1"><input type="radio" name="q3" value="1"><span class="opt-badge">B</span><span class="opt-text">$2\,282{,}2\text{ ha}$</span></label><label class="opt-btn" id="opt-3-2"><input type="radio" name="q3" value="2"><span class="opt-badge">C</span><span class="opt-text">$22\,822\text{ ha}$</span></label><label class="opt-btn" id="opt-3-3"><input type="radio" name="q3" value="3"><span class="opt-badge">D</span><span class="opt-text">$228\,220\text{ ha}$</span></label></div>
+          <div class="q-feedback" id="fb-3"></div>
+        </div>
+        <div class="q-card" id="qcard-4">
+          <div class="q-head">
+            <span class="q-num">Câu 4</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Một hình tam giác có độ dài đáy $9\text{ cm}$ và chiều cao tương ứng là $6\text{ cm}$. Diện tích hình tam giác đó là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-4-0"><input type="radio" name="q4" value="0"><span class="opt-badge">A</span><span class="opt-text">$54\text{ cm}^2$</span></label><label class="opt-btn" id="opt-4-1"><input type="radio" name="q4" value="1"><span class="opt-badge">B</span><span class="opt-text">$27\text{ cm}$</span></label><label class="opt-btn" id="opt-4-2"><input type="radio" name="q4" value="2"><span class="opt-badge">C</span><span class="opt-text">$27\text{ cm}^2$</span></label><label class="opt-btn" id="opt-4-3"><input type="radio" name="q4" value="3"><span class="opt-badge">D</span><span class="opt-text">$54\text{ cm}$</span></label></div>
+          <div class="q-feedback" id="fb-4"></div>
+        </div>
+        <div class="q-card" id="qcard-5">
+          <div class="q-head">
+            <span class="q-num">Câu 5</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Số lớn nhất trong các số thập phân $5{,}798;\ 5{,}897;\ 5{,}978;\ 5{,}879$ là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-5-0"><input type="radio" name="q5" value="0"><span class="opt-badge">A</span><span class="opt-text">$5{,}798$</span></label><label class="opt-btn" id="opt-5-1"><input type="radio" name="q5" value="1"><span class="opt-badge">B</span><span class="opt-text">$5{,}897$</span></label><label class="opt-btn" id="opt-5-2"><input type="radio" name="q5" value="2"><span class="opt-badge">C</span><span class="opt-text">$5{,}978$</span></label><label class="opt-btn" id="opt-5-3"><input type="radio" name="q5" value="3"><span class="opt-badge">D</span><span class="opt-text">$5{,}879$</span></label></div>
+          <div class="q-feedback" id="fb-5"></div>
+        </div>
+        <div class="q-card" id="qcard-6">
+          <div class="q-head">
+            <span class="q-num">Câu 6</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Bạn Việt nghĩ ra một số thập phân, biết rằng nếu lấy số đó cộng với $4{,}32$ thì được $18{,}6$. Số bạn Việt nghĩ ra là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-6-0"><input type="radio" name="q6" value="0"><span class="opt-badge">A</span><span class="opt-text">$14{,}28$</span></label><label class="opt-btn" id="opt-6-1"><input type="radio" name="q6" value="1"><span class="opt-badge">B</span><span class="opt-text">$14{,}32$</span></label><label class="opt-btn" id="opt-6-2"><input type="radio" name="q6" value="2"><span class="opt-badge">C</span><span class="opt-text">$14{,}38$</span></label><label class="opt-btn" id="opt-6-3"><input type="radio" name="q6" value="3"><span class="opt-badge">D</span><span class="opt-text">$22{,}92$</span></label></div>
+          <div class="q-feedback" id="fb-6"></div>
+        </div>
+        <div class="q-card" id="qcard-7">
+          <div class="q-head">
+            <span class="q-num">Câu 7</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Một mảnh vườn hình chữ nhật có chiều dài $25\text{ m}$, chiều rộng $15\text{ m}$. Diện tích mảnh vườn đó tính theo đơn vị héc-ta là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-7-0"><input type="radio" name="q7" value="0"><span class="opt-badge">A</span><span class="opt-text">$375\text{ ha}$</span></label><label class="opt-btn" id="opt-7-1"><input type="radio" name="q7" value="1"><span class="opt-badge">B</span><span class="opt-text">$3{,}75\text{ ha}$</span></label><label class="opt-btn" id="opt-7-2"><input type="radio" name="q7" value="2"><span class="opt-badge">C</span><span class="opt-text">$0{,}375\text{ ha}$</span></label><label class="opt-btn" id="opt-7-3"><input type="radio" name="q7" value="3"><span class="opt-badge">D</span><span class="opt-text">$0{,}0375\text{ ha}$</span></label></div>
+          <div class="q-feedback" id="fb-7"></div>
+        </div>
+        <div class="q-card" id="qcard-8">
+          <div class="q-head">
+            <span class="q-num">Câu 8</span>
+            <span class="q-pts">0,5 điểm</span>
+          </div>
+          <div class="q-body">Một miếng bìa hình tam giác có diện tích bằng $31{,}29\text{ cm}^2$, chiều cao $4{,}2\text{ cm}$. Độ dài cạnh đáy của miếng bìa là:</div>
+          <div class="opts-grid"><label class="opt-btn" id="opt-8-0"><input type="radio" name="q8" value="0"><span class="opt-badge">A</span><span class="opt-text">$7{,}45\text{ cm}$</span></label><label class="opt-btn" id="opt-8-1"><input type="radio" name="q8" value="1"><span class="opt-badge">B</span><span class="opt-text">$14{,}9\text{ cm}$</span></label><label class="opt-btn" id="opt-8-2"><input type="radio" name="q8" value="2"><span class="opt-badge">C</span><span class="opt-text">$62{,}58\text{ cm}$</span></label><label class="opt-btn" id="opt-8-3"><input type="radio" name="q8" value="3"><span class="opt-badge">D</span><span class="opt-text">$65{,}709\text{ cm}$</span></label></div>
+          <div class="q-feedback" id="fb-8"></div>
+        </div>
+
+    <div class="grade-panel">
+      <button type="button" class="btn btn-primary" onclick="gradeMCQ()">✅ Nộp bài &amp; Chấm điểm Trắc nghiệm</button>
+      <div class="score-box" id="score-box"></div>
+    </div>
+
+    <h2 class="section-title">✍️ Phần II. Tự luận <span class="section-pill">6,0 điểm • Câu 9–11</span></h2>
+    
+        <div class="essay-card">
+          <div class="essay-title">Câu 9 (2,0 điểm) — Đặt tính rồi tính</div>
+          <div class="essay-prompt">
+                <div class="sub-grid">
+                  <div>a) $75{,}8 + 3{,}25$</div>
+                  <div>b) $56{,}8 - 7{,}34$</div>
+                  <div>c) $5{,}2 \times 0{,}43$</div>
+                  <div>d) $24{,}48 : 7{,}2$</div>
+                </div></div>
+          <button type="button" class="btn-sol" onclick="toggleSol('sol-1', this)">✨ Xem hướng dẫn giải chi tiết</button>
+          <div class="sol-box" id="sol-1">
+            <div class="sol-label">📖 Hướng dẫn chấm &amp; lời giải:</div>
+            
+                <ul>
+                  <li>a) $75{,}8 + 3{,}25 = \mathbf{79{,}05}$ (0,5đ)</li>
+                  <li>b) $56{,}8 - 7{,}34 = \mathbf{49{,}46}$ (0,5đ)</li>
+                  <li>c) $5{,}2 \times 0{,}43 = \mathbf{2{,}236}$ (0,5đ)</li>
+                  <li>d) $24{,}48 : 7{,}2 = \mathbf{3{,}4}$ (0,5đ)</li>
+                </ul>
+          </div>
+        </div>
+        <div class="essay-card">
+          <div class="essay-title">Câu 10 (2,0 điểm) — Bài toán ruộng rau hình thang</div>
+          <div class="essay-prompt">Một thửa ruộng hình thang có đáy lớn là $26\text{ m}$, đáy bé bằng $\dfrac{3}{4}$ đáy lớn, chiều cao là $20\text{ m}$ (xem hình minh họa).<br>a) Tính diện tích thửa ruộng đó.<br>b) Biết rằng cứ $1\text{ m}^2$ thu hoạch được $5{,}2\text{ kg}$ rau. Hỏi người ta thu hoạch được bao nhiêu ki-lô-gam rau trên thửa ruộng đó?<svg viewBox="0 0 360 175" width="100%" style="max-width:360px;height:auto;display:block;margin:12px auto;background:#f0fdf4;border:2px solid #86efac;border-radius:16px;">
+  <polygon points="88,38 258,38 310,136 48,136" fill="#bbf7d0" stroke="#15803d" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="115" y1="38" x2="115" y2="136" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <rect x="115" y="124" width="12" height="12" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="173" y="26" text-anchor="middle" font-size="13.5" font-weight="800" fill="#166534">Đáy bé = 3/4 đáy lớn</text>
+  <text x="179" y="159" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">Đáy lớn: 26 m</text>
+  <text x="125" y="92" font-size="13.5" font-weight="800" fill="#dc2626">20 m</text>
+</svg></div>
+          <button type="button" class="btn-sol" onclick="toggleSol('sol-2', this)">✨ Xem hướng dẫn giải chi tiết</button>
+          <div class="sol-box" id="sol-2">
+            <div class="sol-label">📖 Hướng dẫn chấm &amp; lời giải:</div>
+            
+                <p><strong>a)</strong> Độ dài đáy bé là: $26 \times 3 : 4 = 19{,}5\text{ (m)}$ (0,5đ).</p>
+                <p>Diện tích thửa ruộng là: $(26 + 19{,}5) \times 20 : 2 = \mathbf{455\text{ (m}^2\text{)}}$ (0,5đ).</p>
+                <p><strong>b)</strong> Số ki-lô-gam rau thu hoạch được là: $455 \times 5{,}2 = \mathbf{2\,366\text{ (kg)}}$ (1,0đ).</p>
+                <p><strong>Đáp số:</strong> a) $455\text{ m}^2$; b) $2\,366\text{ kg}$ rau.</p>
+          </div>
+        </div>
+        <div class="essay-card">
+          <div class="essay-title">Câu 11 (2,0 điểm) — Tính thuận tiện & Hình trái tim ghép hình tròn</div>
+          <div class="essay-prompt"><strong>a) (1,0 điểm)</strong> Tính bằng cách thuận tiện nhất: $20{,}25 \times 44 + 20{,}25 \times 56$<br><br><strong>b) (1,0 điểm)</strong> Bạn Lan vẽ một hình trái tim gồm một hình vuông có diện tích $16\text{ cm}^2$ và hai nửa hình tròn có đường kính lần lượt là hai cạnh kề nhau của hình vuông (như hình vẽ). Tính diện tích của hình trái tim đó.<svg viewBox="0 0 240 200" width="100%" style="max-width:240px;height:auto;display:block;margin:12px auto;background:#fff1f2;border:2px solid #fecdd3;border-radius:16px;">
+  <g transform="translate(120,118) rotate(-45)">
+    <rect x="-42" y="-42" width="84" height="84" fill="#fecdd3" stroke="#be123c" stroke-width="2.6"/>
+    <path d="M -42 -42 A 42 42 0 0 1 42 -42" fill="#fda4af" stroke="#be123c" stroke-width="2.6"/>
+    <path d="M 42 -42 A 42 42 0 0 1 42 42" fill="#fda4af" stroke="#be123c" stroke-width="2.6"/>
+  </g>
+  <text x="120" y="123" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">16 cm²</text>
+</svg></div>
+          <button type="button" class="btn-sol" onclick="toggleSol('sol-3', this)">✨ Xem hướng dẫn giải chi tiết</button>
+          <div class="sol-box" id="sol-3">
+            <div class="sol-label">📖 Hướng dẫn chấm &amp; lời giải:</div>
+            
+                <p><strong>a)</strong> $20{,}25 \times 44 + 20{,}25 \times 56 = 20{,}25 \times (44 + 56) = 20{,}25 \times 100 = \mathbf{2\,025}$ (1,0đ).</p>
+                <p><strong>b)</strong> Vì $4 \times 4 = 16$ nên cạnh hình vuông là $4\text{ cm}$; bán kính mỗi nửa hình tròn là $4 : 2 = 2\text{ (cm)}$.</p>
+                <p>Hai nửa hình tròn ghép lại thành $1$ hình tròn có diện tích: $2 \times 2 \times 3{,}14 = 12{,}56\text{ (cm}^2\text{)}$.</p>
+                <p>Diện tích hình trái tim là: $16 + 12{,}56 = \mathbf{28{,}56\text{ (cm}^2\text{)}}$ (1,0đ).</p>
+          </div>
+        </div>
+
+    <div class="nav-bottom">
+      <a class="back-btn" href="../index.html">← Về Trang chủ</a>
+      <a class="back-btn" href="de-02.html">Đề số 02 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Trang Học Tập Toán 5 (SGK Kết nối tri thức)</strong> • GV: Phạm Duy Tùng
+  </footer>
+
+<script>
+const ANSWERS = [2, 1, 2, 2, 2, 0, 3, 1];
+const EXPS = ["Ta có $\\dfrac{6}{25} = \\dfrac{6 \\times 4}{25 \\times 4} = \\dfrac{24}{100} = 0{,}24$, nên $5\\dfrac{6}{25} = 5{,}24$.", "Chữ số hàng phần mười là $9 \\ge 5$ nên làm tròn lên thành $88$.", "Vì $1\\text{ km}^2 = 100\\text{ ha}$ nên $228{,}22\\text{ km}^2 = 228{,}22 \\times 100 = 22\\,822\\text{ ha}$.", "Diện tích tam giác là $\\dfrac{9 \\times 6}{2} = 27\\text{ (cm}^2\\text{)}$ (chú ý đơn vị là $\\text{cm}^2$).", "Các số có phần nguyên bằng nhau ($5$), so sánh hàng phần mười thấy $9 > 8 > 7$ nên $5{,}978$ lớn nhất.", "Số bạn Việt nghĩ ra là $18{,}6 - 4{,}32 = 14{,}28$.", "Diện tích là $25 \\times 15 = 375\\text{ (m}^2\\text{)}$. Đổi sang ha: $375 : 10\\,000 = 0{,}0375\\text{ ha}$.", "Độ dài cạnh đáy là $31{,}29 \\times 2 : 4{,}2 = 62{,}58 : 4{,}2 = 14{,}9\\text{ (cm)}$."];
+const TOTAL_SEC = 40 * 60;
+let remainSec = TOTAL_SEC;
+let timerId = null;
+
+function renderTime() {
+  const m = String(Math.floor(remainSec / 60)).padStart(2, '0');
+  const s = String(remainSec % 60).padStart(2, '0');
+  document.getElementById('timer-text').textContent = m + ':' + s;
+}
+
+function startTimer() {
+  if (timerId !== null) return;
+  timerId = setInterval(function() {
+    if (remainSec > 0) {
+      remainSec--;
+      renderTime();
+    } else {
+      clearInterval(timerId);
+      timerId = null;
+      gradeMCQ();
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function gradeMCQ() {
+  pauseTimer();
+  let right = 0;
+  for (let i = 1; i <= ANSWERS.length; i++) {
+    const card = document.getElementById('qcard-' + i);
+    const fb = document.getElementById('fb-' + i);
+    const chosen = document.querySelector('input[name="q' + i + '"]:checked');
+    const correctIdx = ANSWERS[i - 1];
+    card.classList.remove('correct', 'wrong');
+    for (let o = 0; o < 4; o++) {
+      const el = document.getElementById('opt-' + i + '-' + o);
+      if (el) el.classList.remove('is-right', 'is-wrong');
+    }
+    const rightEl = document.getElementById('opt-' + i + '-' + correctIdx);
+    if (rightEl) rightEl.classList.add('is-right');
+
+    if (chosen && Number(chosen.value) === correctIdx) {
+      right++;
+      card.classList.add('correct');
+      fb.innerHTML = '🎉 <strong>Chính xác (+0,5đ)!</strong> ' + EXPS[i - 1];
+    } else {
+      card.classList.add('wrong');
+      if (chosen) {
+        const wEl = document.getElementById('opt-' + i + '-' + chosen.value);
+        if (wEl) wEl.classList.add('is-wrong');
+      }
+      fb.innerHTML = '💡 <strong>Chưa đúng rồi, xem lại nhé:</strong> ' + EXPS[i - 1];
+    }
+    fb.style.display = 'block';
+  }
+  const score = (right * 0.5).toFixed(1).replace('.', ',');
+  const box = document.getElementById('score-box');
+  let praise = right === ANSWERS.length ? 'Xuất sắc quá! 🌟' : (right >= 6 ? 'Làm rất tốt! 👏' : 'Cố gắng thêm nhé! 💪');
+  box.innerHTML = 'Kết quả Phần I: <strong>' + right + '/' + ANSWERS.length + ' câu đúng</strong> (' + score + ' / 4,0 điểm) — ' + praise;
+  box.style.display = 'block';
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise();
+  }
+}
+
+function resetExam() {
+  pauseTimer();
+  remainSec = TOTAL_SEC;
+  renderTime();
+  document.getElementById('score-box').style.display = 'none';
+  for (let i = 1; i <= ANSWERS.length; i++) {
+    const card = document.getElementById('qcard-' + i);
+    card.classList.remove('correct', 'wrong');
+    document.getElementById('fb-' + i).style.display = 'none';
+    const inputs = document.querySelectorAll('input[name="q' + i + '"]');
+    inputs.forEach(function(inp) { inp.checked = false; });
+    for (let o = 0; o < 4; o++) {
+      const el = document.getElementById('opt-' + i + '-' + o);
+      if (el) el.classList.remove('is-right', 'is-wrong');
+    }
+  }
+}
+
+function toggleSol(id, btn) {
+  const el = document.getElementById(id);
+  const open = el.style.display === 'block';
+  el.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '✨ Xem hướng dẫn giải chi tiết' : '🔽 Ẩn hướng dẫn giải';
+  if (!open && window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise([el]);
+  }
+}
+</script>
+</body>
+</html>

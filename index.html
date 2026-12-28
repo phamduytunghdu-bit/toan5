@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<title>Trang Học Tập Toán 5 — Kết Nối Tri Thức | GV: Phạm Duy Tùng</title>
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --bg: #fffdf7;
+    --ink: #1e293b;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: linear-gradient(180deg, #e0f2fe 0%, #f0fdfa 220px, #fffdf7 520px);
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #ccfbf1;
+    padding: 12px 18px;
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--teal-dark);
+    text-decoration: none;
+  }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pills a {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #f1f5f9;
+  }
+  .nav-pills a:hover { background: #ccfbf1; color: var(--teal-dark); }
+  .teacher-badge {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 52%, #f97316 135%);
+    color: #fff;
+    border-radius: 28px;
+    padding: 34px 30px;
+    box-shadow: 0 18px 36px rgba(13, 148, 136, 0.2);
+    margin-bottom: 30px;
+  }
+  .hero-chip {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 6px 15px;
+    border-radius: 999px;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.2; font-weight: 900; }
+  .hero p { margin: 0 0 18px; font-size: 18.5px; max-width: 780px; opacity: 0.96; }
+  .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255,255,255,0.94);
+    color: var(--teal-dark);
+    font-weight: 900;
+    font-size: 15.5px;
+    padding: 9px 16px;
+    border-radius: 16px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 36px 0 18px;
+  }
+  .sec-head h2 { margin: 0; font-size: 26px; font-weight: 900; color: var(--teal-dark); }
+  .sec-sub { color: var(--muted); font-size: 16.5px; font-weight: 700; }
+  .exam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .exam-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 2px solid #fed7aa;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.08);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .exam-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+    box-shadow: 0 14px 28px rgba(249, 115, 22, 0.16);
+  }
+  .exam-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .exam-badge {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 4px 13px;
+    border-radius: 999px;
+  }
+  .exam-time {
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--teal-dark);
+    background: #f0fdfa;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .exam-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: #0f172a; }
+  .exam-card p { margin: 0 0 16px; font-size: 16px; color: var(--muted); flex: 1; }
+  .exam-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff7ed;
+    color: var(--orange-dark);
+    font-weight: 900;
+    font-size: 16.5px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 2px solid #fdba74;
+  }
+  .topic-card {
+    background: #fff;
+    border: 2px solid var(--tbd);
+    border-radius: 22px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  }
+  .topic-head {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    background: var(--tbg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topic-head::-webkit-details-marker { display: none; }
+  .topic-left { display: flex; align-items: center; gap: 14px; }
+  .topic-icon {
+    font-size: 30px;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  }
+  .topic-name { font-size: 19.5px; font-weight: 900; color: var(--accent); }
+  .topic-meta { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .topic-status {
+    background: #fff;
+    color: var(--accent);
+    border: 2px solid var(--tbd);
+    font-weight: 800;
+    font-size: 14.5px;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+  .lesson-list { list-style: none; margin: 0; padding: 10px 22px 18px; }
+  .lesson-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 4px;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .lesson-row:last-child { border-bottom: none; }
+  .soon-pill {
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .final-box {
+    background: linear-gradient(135deg, #f0fdf4, #eff6ff);
+    border: 2px dashed #60a5fa;
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .final-box .icon { font-size: 40px; }
+  .final-box h3 { margin: 0 0 6px; font-size: 20px; font-weight: 900; color: #1d4ed8; }
+  .final-box p { margin: 0; color: var(--muted); font-size: 16.5px; }
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .doc-card {
+    background: #fff;
+    border: 2px solid #bae6fd;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.06);
+  }
+  .doc-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 900; color: #0369a1; }
+  .doc-card ul { margin: 8px 0 0; padding-left: 20px; font-size: 16px; color: var(--ink); }
+  .doc-card li { margin-bottom: 5px; }
+  footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 15.5px;
+    border-top: 2px solid #e2e8f0;
+    margin-top: 46px;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">🎒 Toán 5 — Kết Nối Tri Thức</a>
+      <nav class="nav-pills">
+        <a href="#on-hk1">📝 Ôn tập HK1</a>
+        <a href="#bai-hk2">📚 Bài học HK2</a>
+        <a href="#on-cuoinam">🏆 Ôn Cuối HK2</a>
+        <a href="#kho-tai-lieu">📂 Kho tài liệu</a>
+      </nav>
+      <span class="teacher-badge">GV: Phạm Duy Tùng</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-chip">✨ Góc tự học tương tác dành cho học sinh lớp 5</div>
+      <h1>Trang Học Tập Toán 5</h1>
+      <p>Bộ 5 đề ôn tập Học kỳ 1 chuẩn Thông báo 7577/TB-SGDĐT Thanh Hóa (kèm video chữa bài chi tiết), toàn bộ bài học Học kỳ 2 (Chủ đề 7–12), Đề ôn Cuối HK2 và Kho tài liệu Toán 5.</p>
+      <div class="hero-stats">
+        <span class="stat-pill">✅ 5 đề Ôn HK1 + 5 Video chữa</span>
+        <span class="stat-pill">📘 6 Chủ đề HK2 (Bài 36–75)</span>
+        <span class="stat-pill">🏆 Đề ôn Cuối HK2</span>
+        <span class="stat-pill">📂 Kho tài liệu Toán 5</span>
+      </div>
+    </section>
+
+    <section id="on-hk1">
+      <div class="sec-head">
+        <h2>📝 Phần 1. Đề Ôn Tập Học Kỳ 1 (Chuẩn TB 7577)</h2>
+        <span class="sec-sub">40 phút/đề • 8 câu Trắc nghiệm tự chấm + Tự luận + Video thầy chữa bài</span>
+      </div>
+      <div class="exam-grid">
+        
+        <a class="exam-card" href="hk1/de-01.html">
+          <div class="exam-top">
+            <span class="exam-badge">Đề số 01</span>
+            <span class="exam-time">🎬 Có video chữa • 40p</span>
+          </div>
+          <h3>Đề ôn tập Học kỳ 1 — Số 01</h3>
+          <p>Chuẩn TB 7577/TB-SGDĐT Thanh Hóa • Diện tích TP. Thanh Hóa, ruộng rau hình thang, hình trái tim ghép hình tròn</p>
+          <div class="exam-cta">Làm bài &amp; Xem video →</div>
+        </a>
+        <a class="exam-card" href="hk1/de-02.html">
+          <div class="exam-top">
+            <span class="exam-badge">Đề số 02</span>
+            <span class="exam-time">🎬 Có video chữa • 40p</span>
+          </div>
+          <h3>Đề ôn tập Học kỳ 1 — Số 02</h3>
+          <p>Chuẩn TB 7577/TB-SGDĐT Thanh Hóa • Bảng chiều cao WHO, cổng công viên nửa hình tròn, cắt lỗ tròn trên giấy vuông</p>
+          <div class="exam-cta">Làm bài &amp; Xem video →</div>
+        </a>
+        <a class="exam-card" href="hk1/de-03.html">
+          <div class="exam-top">
+            <span class="exam-badge">Đề số 03</span>
+            <span class="exam-time">🎬 Có video chữa • 40p</span>
+          </div>
+          <h3>Đề ôn tập Học kỳ 1 — Số 03</h3>
+          <p>Chuẩn TB 7577/TB-SGDĐT Thanh Hóa • Đường cao tam giác, khu rừng chữ nhật, chia đất 1 ha, tam giác DEG trong hình vuông</p>
+          <div class="exam-cta">Làm bài &amp; Xem video →</div>
+        </a>
+        <a class="exam-card" href="hk1/de-04.html">
+          <div class="exam-top">
+            <span class="exam-badge">Đề số 04</span>
+            <span class="exam-time">🎬 Có video chữa • 40p</span>
+          </div>
+          <h3>Đề ôn tập Học kỳ 1 — Số 04</h3>
+          <p>Chuẩn TB 7577/TB-SGDĐT Thanh Hóa • Mảnh đất hình thang, ruộng chữ nhật 360 m, cắt ghép tam giác AMN</p>
+          <div class="exam-cta">Làm bài &amp; Xem video →</div>
+        </a>
+        <a class="exam-card" href="hk1/de-05.html">
+          <div class="exam-top">
+            <span class="exam-badge">Đề số 05</span>
+            <span class="exam-time">🎬 Có video chữa • 40p</span>
+          </div>
+          <h3>Đề ôn tập Học kỳ 1 — Số 05</h3>
+          <p>Chuẩn TB 7577/TB-SGDĐT Thanh Hóa • Tam giác trong HCN, khu đất vuông 1 km, hình thang vuông ABCD</p>
+          <div class="exam-cta">Làm bài &amp; Xem video →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="bai-hk2">
+      <div class="sec-head">
+        <h2>📚 Phần 2. Bài Học Học Kỳ 2 (Chủ đề 7–12)</h2>
+        <span class="sec-sub">SGK Toán 5 Tập 2 — Kết nối tri thức • Bấm vào từng chủ đề để xem danh sách bài</span>
+      </div>
+      
+        <details class="topic-card" style="--accent:#0d9488;--tbg:#f0fdfa;--tbd:#99f6e4;" open>
+          <summary class="topic-head">
+            <div class="topic-left">
+              <span class="topic-icon">📊</span>
+              <div>
+                <div class="topic-name">Chủ đề 7: Tỉ số và các bài toán liên quan</div>
+                <div class="topic-meta">9 bài học • Mẫu 4 phần tương tác</div>
+              </div>
+            </div>
+            <span class="topic-status">Đợt tiếp theo</span>
+          </summary>
+          <ul class="lesson-list"><li class="lesson-row"><span>Bài 36. Tỉ số. Tỉ số phần trăm</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 37. Tỉ lệ bản đồ và ứng dụng</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 38. Tìm hai số khi biết tổng và tỉ số của hai số đó</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 39. Tìm hai số khi biết hiệu và tỉ số của hai số đó</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 40. Tìm tỉ số phần trăm của hai số</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 41. Tìm giá trị phần trăm của một số</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 42. Máy tính cầm tay</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 43. Thực hành và trải nghiệm sử dụng máy tính cầm tay</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 44. Luyện tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+        </details>
+        <details class="topic-card" style="--accent:#ea580c;--tbg:#fff7ed;--tbd:#fed7aa;" >
+          <summary class="topic-head">
+            <div class="topic-left">
+              <span class="topic-icon">🧊</span>
+              <div>
+                <div class="topic-name">Chủ đề 8: Thể tích. Đơn vị đo thể tích</div>
+                <div class="topic-meta">4 bài học • Mẫu 4 phần tương tác</div>
+              </div>
+            </div>
+            <span class="topic-status">Đợt tiếp theo</span>
+          </summary>
+          <ul class="lesson-list"><li class="lesson-row"><span>Bài 45. Thể tích của một hình</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 46. Xăng-ti-mét khối. Đề-xi-mét khối</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 47. Mét khối</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 48. Luyện tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+        </details>
+        <details class="topic-card" style="--accent:#2563eb;--tbg:#eff6ff;--tbd:#bfdbfe;" >
+          <summary class="topic-head">
+            <div class="topic-left">
+              <span class="topic-icon">📦</span>
+              <div>
+                <div class="topic-name">Chủ đề 9: Diện tích và thể tích của một số hình khối</div>
+                <div class="topic-meta">7 bài học • Mẫu 4 phần tương tác</div>
+              </div>
+            </div>
+            <span class="topic-status">Đợt tiếp theo</span>
+          </summary>
+          <ul class="lesson-list"><li class="lesson-row"><span>Bài 49. Hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 50. Diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 51. Diện tích xung quanh và diện tích toàn phần của hình lập phương</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 52. Thể tích của hình hộp chữ nhật</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 53. Thể tích của hình lập phương</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 54. Thực hành tính toán diện tích và thể tích một số hình khối</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 55. Luyện tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+        </details>
+        <details class="topic-card" style="--accent:#7c3aed;--tbg:#f5f3ff;--tbd:#ddd6fe;" >
+          <summary class="topic-head">
+            <div class="topic-left">
+              <span class="topic-icon">⏱️</span>
+              <div>
+                <div class="topic-name">Chủ đề 10: Số đo thời gian, vận tốc & chuyển động đều</div>
+                <div class="topic-meta">7 bài học • Mẫu 4 phần tương tác</div>
+              </div>
+            </div>
+            <span class="topic-status">Đợt tiếp theo</span>
+          </summary>
+          <ul class="lesson-list"><li class="lesson-row"><span>Bài 56. Các đơn vị đo thời gian</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 57. Cộng, trừ số đo thời gian</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 58. Nhân, chia số đo thời gian với một số</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 59. Vận tốc của một chuyển động đều</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 60. Quãng đường, thời gian của một chuyển động đều</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 61. Thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 62. Luyện tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+        </details>
+        <details class="topic-card" style="--accent:#db2777;--tbg:#fdf2f8;--tbd:#fbcfe8;" >
+          <summary class="topic-head">
+            <div class="topic-left">
+              <span class="topic-icon">🥧</span>
+              <div>
+                <div class="topic-name">Chủ đề 11: Một số yếu tố thống kê và xác suất</div>
+                <div class="topic-meta">5 bài học • Mẫu 4 phần tương tác</div>
+              </div>
+            </div>
+            <span class="topic-status">Đợt tiếp theo</span>
+          </summary>
+          <ul class="lesson-list"><li class="lesson-row"><span>Bài 63. Thu thập, phân loại, sắp xếp các số liệu</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 64. Biểu diễn số liệu trên biểu đồ hình quạt tròn</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 65. Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 66. Thực hành và trải nghiệm thu thập, phân tích, biểu diễn các số liệu thống kê</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 67. Luyện tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+        </details>
+        <details class="topic-card" style="--accent:#16a34a;--tbg:#f0fdf4;--tbd:#bbf7d0;" >
+          <summary class="topic-head">
+            <div class="topic-left">
+              <span class="topic-icon">🏆</span>
+              <div>
+                <div class="topic-name">Chủ đề 12: Ôn tập cuối năm</div>
+                <div class="topic-meta">8 bài học • Mẫu 4 phần tương tác</div>
+              </div>
+            </div>
+            <span class="topic-status">Đợt tiếp theo</span>
+          </summary>
+          <ul class="lesson-list"><li class="lesson-row"><span>Bài 68. Ôn tập số tự nhiên, phân số, số thập phân</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 69. Ôn tập các phép tính với số tự nhiên, phân số, số thập phân</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 70. Ôn tập tỉ số, tỉ số phần trăm</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 71. Ôn tập hình học</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 72. Ôn tập đo lường</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 73. Ôn tập toán chuyển động đều</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 74. Ôn tập một số yếu tố thống kê và xác suất</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 75. Ôn tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+        </details>
+    </section>
+
+    <section id="on-cuoinam">
+      <div class="sec-head">
+        <h2>🏆 Phần 3. Đề Ôn Tập Cuối Học Kỳ 2</h2>
+        <span class="sec-sub">Tổng ôn toàn bộ kiến thức lớp 5 chuẩn bị vào lớp 6</span>
+      </div>
+      <div class="final-box">
+        <div class="icon">🎯</div>
+        <div>
+          <h3>Bộ đề Ôn tập Cuối Học kỳ 2 Toán 5 KNTT — Sắp ra mắt</h3>
+          <p>Các đề ôn kiểm tra Cuối Học kỳ 2 (tổng hợp Tỉ số phần trăm, Thể tích hình hộp/hình lập phương, Toán chuyển động đều, Biểu đồ hình quạt tròn) sẽ được mở khóa ở đợt tiếp theo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kho-tai-lieu">
+      <div class="sec-head">
+        <h2>📂 Phần 4. Kho Tài Liệu Toán 5</h2>
+        <span class="sec-sub">Sổ tay công thức ghi nhớ nhanh &amp; tài liệu học tập chuẩn SGK KNTT</span>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <h3>📐 Công thức Hình phẳng (HK1)</h3>
+          <ul>
+            <li>Tam giác: $S = \dfrac{a \times h}{2}$</li>
+            <li>Hình thang: $S = \dfrac{(a + b) \times h}{2}$</li>
+            <li>Chu vi hình tròn: $C = d \times 3{,}14 = r \times 2 \times 3{,}14$</li>
+            <li>Diện tích hình tròn: $S = r \times r \times 3{,}14$</li>
+          </ul>
+        </div>
+        <div class="doc-card">
+          <h3>📏 Bảng đổi đơn vị đo hay gặp</h3>
+          <ul>
+            <li>$1\text{ km}^2 = 100\text{ ha} = 1\,000\,000\text{ m}^2$</li>
+            <li>$1\text{ ha} = 10\,000\text{ m}^2$</li>
+            <li>$1\text{ m}^2 = 100\text{ dm}^2 = 10\,000\text{ cm}^2$</li>
+            <li>$1\text{ tấn} = 1\,000\text{ kg}$; $1\text{ m} = 100\text{ cm}$</li>
+          </ul>
+        </div>
+        <div class="doc-card">
+          <h3>🧊 Hình khối &amp; Chuyển động (HK2)</h3>
+          <ul>
+            <li>Hình hộp chữ nhật: $V = a \times b \times c$</li>
+            <li>Hình lập phương: $V = a \times a \times a$</li>
+            <li>Vận tốc: $v = s : t$ &nbsp;•&nbsp; Quãng đường: $s = v \times t$</li>
+            <li>Thời gian: $t = s : v$</li>
+          </ul>
+        </div>
+        <div class="doc-card">
+          <h3>📚 Bộ SGK &amp; Video chữa đề</h3>
+          <ul>
+            <li>SGK Toán 5 — Tập 1 &amp; Tập 2 (Kết nối tri thức)</li>
+            <li>Bộ 5 đề Ôn HK1 chuẩn TB 7577/TB-SGDĐT Thanh Hóa</li>
+            <li>Kênh tự học trực tuyến — GV: Phạm Duy Tùng</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>Trang Học Tập Toán 5 (SGK Kết nối tri thức với cuộc sống)</strong> • Biên soạn: GV Phạm Duy Tùng
+  </footer>
+</body>
+</html>
