@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 39. Tìm hai số khi biết hiệu và tỉ số của hai số đó — Toán 5 KNTT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --teal-soft: #f0fdfa;
+  --orange: #f97316;
+  --orange-dark: #ea580c;
+  --orange-soft: #fff7ed;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --green: #16a34a;
+  --green-soft: #f0fdf4;
+  --rose: #e11d48;
+  --rose-soft: #fff1f2;
+  --bg: #fffdf7;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ecfeff 0%, #fffdf7 280px, #fffdf7 100%);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #ccfbf1;
+  padding: 12px 18px;
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  border: 2px solid #99f6e4;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.back-btn:hover { background: #ccfbf1; }
+.teacher-badge {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+}
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 52%, #f97316 140%);
+  color: #fff;
+  border-radius: 26px;
+  padding: 28px 26px;
+  box-shadow: 0 16px 34px rgba(13, 148, 136, 0.18);
+  margin-bottom: 22px;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.22);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.25;
+  font-weight: 900;
+}
+.hero p { margin: 0; font-size: 17.5px; opacity: 0.96; }
+
+.tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+@media (max-width: 720px) {
+  .tabs-bar { grid-template-columns: repeat(2, 1fr); }
+}
+.tab-btn {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  padding: 14px 12px;
+  border-radius: 18px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.tab-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+.tab-btn.active {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #fff;
+  border-color: var(--teal-dark);
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.24);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--teal-dark);
+}
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 19.5px;
+  font-weight: 900;
+  color: var(--orange-dark);
+}
+.rule-box {
+  background: var(--teal-soft);
+  border-left: 6px solid var(--teal);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.tip-box {
+  background: var(--orange-soft);
+  border-left: 6px solid var(--orange);
+  border-radius: 16px;
+  padding: 15px 18px;
+  margin: 14px 0;
+}
+.video-slot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #eff6ff;
+  border: 2px dashed #93c5fd;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  color: #1e3a8a;
+  font-size: 16.5px;
+}
+.video-slot span { font-size: 28px; }
+
+.lab-card {
+  background: linear-gradient(135deg, #f0fdfa, #fff7ed);
+  border: 2px solid #5eead4;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin: 12px 0 16px;
+}
+.lab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+.lab-field input, .lab-field select {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border: 2px solid #99f6e4;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 110px;
+}
+.lab-out {
+  background: #fff;
+  border: 2px solid #fed7aa;
+  border-radius: 16px;
+  padding: 16px 18px;
+  font-size: 17.5px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.btn-teal {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(13, 148, 136, 0.22);
+}
+.btn-orange {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(234, 88, 12, 0.22);
+}
+.btn-soft {
+  background: #f1f5f9;
+  color: #334155;
+  border: 2px solid #cbd5e1;
+}
+.btn-sol {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  border: 2px solid #5eead4;
+  padding: 9px 16px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sol-box {
+  display: none;
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 16px;
+}
+
+.q-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.q-card.ok { border-color: #22c55e; background: #f0fdf4; }
+.q-card.no { border-color: #ef4444; background: #fef2f2; }
+.q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.q-badge {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 4px 13px;
+  border-radius: 999px;
+}
+.q-pts { font-size: 15px; font-weight: 700; color: var(--muted); }
+.q-text { font-size: 18.5px; font-weight: 700; margin-bottom: 12px; }
+.opts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.opt-lbl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 15px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+.opt-lbl input { display: none; }
+.opt-lbl:has(input:checked) {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+.opt-key {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.opt-lbl:has(input:checked) .opt-key { background: var(--orange); color: #fff; }
+.opt-lbl.is-right { border-color: #16a34a !important; background: #dcfce7 !important; }
+.opt-lbl.is-right .opt-key { background: #16a34a !important; color: #fff !important; }
+.opt-lbl.is-wrong { border-color: #dc2626 !important; background: #fee2e2 !important; }
+.opt-lbl.is-wrong .opt-key { background: #dc2626 !important; color: #fff !important; }
+
+.tf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  background: #fff;
+  flex-wrap: wrap;
+}
+.tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+.tf-opt {
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  font-weight: 800;
+  cursor: pointer;
+  background: #f8fafc;
+}
+.tf-opt input { display: none; }
+.tf-opt:has(input:checked) { background: var(--orange); color: #fff; border-color: var(--orange-dark); }
+
+.short-in {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 10px 14px;
+  border: 2px solid #94a3b8;
+  border-radius: 14px;
+  width: 240px;
+  max-width: 100%;
+}
+.q-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.fb-box {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: #fff;
+  border-left: 5px solid var(--teal);
+  font-size: 16.5px;
+}
+.timer-bar {
+  background: #fff;
+  border: 2px solid #fed7aa;
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.timer-val { font-size: 24px; font-weight: 900; color: var(--orange-dark); }
+.grade-panel {
+  background: linear-gradient(135deg, #fff7ed, #f0fdfa);
+  border: 2px solid #99f6e4;
+  border-radius: 22px;
+  padding: 22px;
+  text-align: center;
+  margin-top: 20px;
+}
+.score-out {
+  display: none;
+  margin-top: 14px;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--teal-dark);
+}
+.nav-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+footer {
+  text-align: center;
+  padding: 26px 16px;
+  color: var(--muted);
+  font-size: 15.5px;
+  border-top: 2px solid #e2e8f0;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-btn" href="../index.html">🏠 Trang chủ Toán 5</a>
+      <span class="teacher-badge">GV: Phạm Duy Tùng</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-tag">📘 Chủ đề 7: Tỉ số và các bài toán liên quan • SGK Toán 5 Tập 2 (KNTT)</div>
+      <h1>Bài 39. Tìm hai số khi biết hiệu và tỉ số của hai số đó</h1>
+      <p>Thành thạo 4 bước giải bài toán Hiệu – Tỉ bằng sơ đồ đoạn thẳng chuẩn SGK KNTT</p>
+    </header>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" onclick="openTab(0, this)">📖 1. Lý thuyết</button>
+      <button type="button" class="tab-btn" onclick="openTab(1, this)">💡 2. Ví dụ</button>
+      <button type="button" class="tab-btn" onclick="openTab(2, this)">✏️ 3. Luyện tập</button>
+      <button type="button" class="tab-btn" onclick="openTab(3, this)">⏱️ 4. Kiểm tra</button>
+    </div>
+
+    <section class="tab-panel active" id="tab-0">
+      <div class="video-slot">
+        <span>🎬</span>
+        <div><strong>Video bài giảng:</strong> Khung sẵn sàng gắn link video bài giảng của thầy Phạm Duy Tùng. Trong lúc chờ, các em đọc kỹ tóm tắt và thử tương tác ngay bên dưới nhé!</div>
+      </div>
+      
+        <div class="card">
+          <h2>Quy trình 4 bước giải bài toán Hiệu – Tỉ</h2>
+          <div class="rule-box">
+            <ol style="margin:0;padding-left:22px;">
+              <li><strong>Bước 1:</strong> Vẽ sơ đồ đoạn thẳng biểu diễn hai số theo tỉ số đã cho.</li>
+              <li><strong>Bước 2:</strong> Tìm <strong>hiệu số phần bằng nhau</strong> (số phần lớn trừ số phần bé).</li>
+              <li><strong>Bước 3:</strong> Tìm <strong>giá trị của $1$ phần</strong> (lấy Hiệu chia cho hiệu số phần).</li>
+              <li><strong>Bước 4:</strong> Tìm <strong>số bé</strong> và <strong>số lớn</strong>.</li>
+            </ol>
+          </div>
+          <svg viewBox="0 0 380 155" width="100%" style="max-width:380px;height:auto;display:block;margin:10px auto;background:#fff7ed;border:2px solid #fed7aa;border-radius:16px;">
+  <text x="22" y="50" font-size="14" font-weight="800" fill="#0f766e">Số bé:</text>
+  <line x1="95" y1="45" x2="185" y2="45" stroke="#0d9488" stroke-width="4"/>
+  <line x1="95" y1="38" x2="95" y2="52" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="140" y1="38" x2="140" y2="52" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="185" y1="38" x2="185" y2="52" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="22" y="102" font-size="14" font-weight="800" fill="#c2410c">Số lớn:</text>
+  <line x1="95" y1="97" x2="320" y2="97" stroke="#f97316" stroke-width="4"/>
+  <line x1="95" y1="90" x2="95" y2="104" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="140" y1="90" x2="140" y2="104" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="185" y1="90" x2="185" y2="104" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="230" y1="90" x2="230" y2="104" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="275" y1="90" x2="275" y2="104" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="320" y1="90" x2="320" y2="104" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="185" y1="52" x2="185" y2="90" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <path d="M 188 112 Q 252 126 318 112" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <text x="252" y="142" text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626">Hiệu = 24 (5 − 2 = 3 phần)</text>
+</svg>
+          <div class="tip-box">
+            <strong>💡 Lưu ý hay gặp:</strong> Hiệu số tuổi của hai người <em>không bao giờ thay đổi theo thời gian</em>!
+          </div>
+        </div>
+      <div class="lab-card">
+        <h2>🧪 Góc khám phá tương tác</h2>
+        
+        <p>Nhập Hiệu và số phần của hai số để xem sơ đồ đoạn thẳng Hiệu – Tỉ và kết quả tức thì!</p>
+        <div class="lab-controls">
+          <label class="lab-field">Hiệu hai số
+            <input type="number" id="b39-diff" value="24" min="1" max="10000" oninput="updateB39()">
+          </label>
+          <label class="lab-field">Số phần số bé
+            <input type="number" id="b39-a" value="2" min="1" max="8" oninput="updateB39()">
+          </label>
+          <label class="lab-field">Số phần số lớn
+            <input type="number" id="b39-b" value="5" min="2" max="9" oninput="updateB39()">
+          </label>
+        </div>
+        <div class="lab-out" id="b39-out"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-1">
+      
+        <div class="card">
+          <h3>🌟 Ví dụ 1: Tìm hai số biết hiệu bằng 24 và tỉ số bằng 2/5</h3>
+          <div>Hiệu của hai số là $24$. Tỉ số của hai số đó là $\dfrac{2}{5}$. Tìm hai số đó.</div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-sol" onclick="toggleSol('ex-sol-1', this)">✨ Xem lời giải chi tiết</button>
+          </div>
+          <div class="sol-box" id="ex-sol-1">
+                <p>Hiệu số phần bằng nhau là: $5 - 2 = 3$ (phần).</p>
+                <p>Giá trị của một phần là: $24 : 3 = 8$.</p>
+                <p>Số bé là: $8 \times 2 = \mathbf{16}$. Số lớn là: $16 + 24 = \mathbf{40}$.</p></div>
+        </div>
+        <div class="card">
+          <h3>🌟 Ví dụ 2: Bài toán tuổi mẹ và tuổi con</h3>
+          <div>Mẹ hơn con $28$ tuổi. Biết tuổi con bằng $\dfrac{1}{5}$ tuổi mẹ. Tính tuổi của mỗi người.</div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-sol" onclick="toggleSol('ex-sol-2', this)">✨ Xem lời giải chi tiết</button>
+          </div>
+          <div class="sol-box" id="ex-sol-2">
+                <p>Hiệu số phần bằng nhau: $5 - 1 = 4$ (phần).</p>
+                <p>Tuổi con là: $28 : 4 \times 1 = \mathbf{7}$ (tuổi).</p>
+                <p>Tuổi mẹ là: $7 + 28 = \mathbf{35}$ (tuổi).</p></div>
+        </div>
+        <div class="card">
+          <h3>🌟 Ví dụ 3: Bài toán chiều dài hơn chiều rộng</h3>
+          <div>Một sân bóng hình chữ nhật có chiều dài hơn chiều rộng $18\text{ m}$ và chiều rộng bằng $\dfrac{2}{5}$ chiều dài. Tính diện tích sân bóng đó.</div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-sol" onclick="toggleSol('ex-sol-3', this)">✨ Xem lời giải chi tiết</button>
+          </div>
+          <div class="sol-box" id="ex-sol-3">
+                <p>Hiệu số phần bằng nhau: $5 - 2 = 3$ (phần).</p>
+                <p>Chiều rộng: $18 : 3 \times 2 = 12\text{ (m)}$; chiều dài: $12 + 18 = 30\text{ (m)}$.</p>
+                <p>Diện tích sân bóng: $30 \times 12 = \mathbf{360\text{ (m}^2\text{)}}$.</p></div>
+        </div>
+    </section>
+
+    <section class="tab-panel" id="tab-2">
+      
+    <div class="q-card" id="p-card-m-1">
+      <div class="q-head"><span class="q-badge">Câu 1 (Trắc nghiệm)</span><span class="q-pts">Luyện tập</span></div>
+      <div class="q-text">Hiệu của hai số là $36$, tỉ số của hai số là $\dfrac{3}{7}$. Số bé là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="p-m-1-0"><input type="radio" name="p-m-1" value="0"><span class="opt-key">A</span><span>$27$</span></label><label class="opt-lbl" id="p-m-1-1"><input type="radio" name="p-m-1" value="1"><span class="opt-key">B</span><span>$63$</span></label><label class="opt-lbl" id="p-m-1-2"><input type="radio" name="p-m-1" value="2"><span class="opt-key">C</span><span>$9$</span></label><label class="opt-lbl" id="p-m-1-3"><input type="radio" name="p-m-1" value="3"><span class="opt-key">D</span><span>$21$</span></label></div>
+      
+        <div class="q-actions">
+          <button type="button" class="btn btn-teal" onclick="checkPracticeMCQ(1)">✔ Kiểm tra</button>
+          <button type="button" class="btn btn-soft" onclick="toggleHint('p-hint-m-1')">💡 Gợi ý</button>
+        </div>
+        <div class="sol-box" id="p-hint-m-1">Hiệu số phần: $7 - 3 = 4$. Số bé: $36 : 4 \times 3 = 27$.</div>
+      <div class="fb-box" id="p-fb-m-1"></div>
+    </div>
+    <div class="q-card" id="p-card-m-2">
+      <div class="q-head"><span class="q-badge">Câu 2 (Trắc nghiệm)</span><span class="q-pts">Luyện tập</span></div>
+      <div class="q-text">Bố hơn con $30$ tuổi, tuổi bố gấp $4$ lần tuổi con. Tuổi con là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="p-m-2-0"><input type="radio" name="p-m-2" value="0"><span class="opt-key">A</span><span>$10$ tuổi</span></label><label class="opt-lbl" id="p-m-2-1"><input type="radio" name="p-m-2" value="1"><span class="opt-key">B</span><span>$40$ tuổi</span></label><label class="opt-lbl" id="p-m-2-2"><input type="radio" name="p-m-2" value="2"><span class="opt-key">C</span><span>$8$ tuổi</span></label><label class="opt-lbl" id="p-m-2-3"><input type="radio" name="p-m-2" value="3"><span class="opt-key">D</span><span>$12$ tuổi</span></label></div>
+      
+        <div class="q-actions">
+          <button type="button" class="btn btn-teal" onclick="checkPracticeMCQ(2)">✔ Kiểm tra</button>
+          <button type="button" class="btn btn-soft" onclick="toggleHint('p-hint-m-2')">💡 Gợi ý</button>
+        </div>
+        <div class="sol-box" id="p-hint-m-2">Hiệu số phần: $4 - 1 = 3$. Tuổi con: $30 : 3 = 10$ tuổi.</div>
+      <div class="fb-box" id="p-fb-m-2"></div>
+    </div>
+    <div class="q-card" id="p-card-tf-1">
+      <div class="q-head"><span class="q-badge">Câu 1 (Đúng / Sai)</span><span class="q-pts">Luyện tập</span></div>
+      <div class="q-text">Hiệu hai số là $45$, tỉ số là $\dfrac{4}{9}$. Xét các câu sau:</div>
+      <div class="tf-row" id="p-tfrow-1-0"><div><strong>a)</strong> Hiệu số phần bằng nhau là $5$ phần.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-1-0" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-1-0" value="0">Sai</label></div></div><div class="tf-row" id="p-tfrow-1-1"><div><strong>b)</strong> Giá trị $1$ phần là $9$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-1-1" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-1-1" value="0">Sai</label></div></div><div class="tf-row" id="p-tfrow-1-2"><div><strong>c)</strong> Số bé là $36$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-1-2" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-1-2" value="0">Sai</label></div></div><div class="tf-row" id="p-tfrow-1-3"><div><strong>d)</strong> Số lớn là $72$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-1-3" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-1-3" value="0">Sai</label></div></div>
+      
+        <div class="q-actions">
+          <button type="button" class="btn btn-teal" onclick="checkPracticeTF(1)">✔ Kiểm tra</button>
+        </div>
+      <div class="fb-box" id="p-fb-tf-1"></div>
+    </div>
+    <div class="q-card" id="p-card-tf-2">
+      <div class="q-head"><span class="q-badge">Câu 2 (Đúng / Sai)</span><span class="q-pts">Luyện tập</span></div>
+      <div class="q-text">Số gà mái nhiều hơn số gà trống $42$ con, số gà trống bằng $\dfrac{2}{5}$ số gà mái:</div>
+      <div class="tf-row" id="p-tfrow-2-0"><div><strong>a)</strong> Hiệu số phần bằng nhau là $3$ phần.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-2-0" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-2-0" value="0">Sai</label></div></div><div class="tf-row" id="p-tfrow-2-1"><div><strong>b)</strong> Số gà trống là $28$ con.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-2-1" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-2-1" value="0">Sai</label></div></div><div class="tf-row" id="p-tfrow-2-2"><div><strong>c)</strong> Số gà mái là $70$ con.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-2-2" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-2-2" value="0">Sai</label></div></div><div class="tf-row" id="p-tfrow-2-3"><div><strong>d)</strong> Tổng số gà là $90$ con.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="p-tf-2-3" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="p-tf-2-3" value="0">Sai</label></div></div>
+      
+        <div class="q-actions">
+          <button type="button" class="btn btn-teal" onclick="checkPracticeTF(2)">✔ Kiểm tra</button>
+        </div>
+      <div class="fb-box" id="p-fb-tf-2"></div>
+    </div>
+    <div class="q-card" id="p-card-s-1">
+      <div class="q-head"><span class="q-badge">Câu 1 (Điền số)</span><span class="q-pts">Luyện tập</span></div>
+      <div class="q-text">Hiệu hai số là $54$, tỉ số là $\dfrac{2}{5}$. Tìm <strong>số lớn</strong>:</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input class="short-in" type="text" id="p-in-s-1" placeholder="Nhập đáp số...">
+        <span style="font-weight:800;color:#475569;"></span>
+      </div>
+      
+        <div class="q-actions">
+          <button type="button" class="btn btn-teal" onclick="checkPracticeShort(1)">✔ Kiểm tra</button>
+          <button type="button" class="btn btn-soft" onclick="toggleHint('p-hint-s-1')">💡 Gợi ý</button>
+        </div>
+        <div class="sol-box" id="p-hint-s-1">Hiệu $3$ phần $\Rightarrow$ $1$ phần $= 18 \Rightarrow$ Số lớn $= 18 \times 5 = 90$.</div>
+      <div class="fb-box" id="p-fb-s-1"></div>
+    </div>
+    <div class="q-card" id="p-card-s-2">
+      <div class="q-head"><span class="q-badge">Câu 2 (Điền số)</span><span class="q-pts">Luyện tập</span></div>
+      <div class="q-text">Anh hơn em $12$ tuổi, tuổi em bằng $\dfrac{3}{5}$ tuổi anh. Hỏi anh bao nhiêu tuổi?</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input class="short-in" type="text" id="p-in-s-2" placeholder="Nhập đáp số...">
+        <span style="font-weight:800;color:#475569;">tuổi</span>
+      </div>
+      
+        <div class="q-actions">
+          <button type="button" class="btn btn-teal" onclick="checkPracticeShort(2)">✔ Kiểm tra</button>
+          <button type="button" class="btn btn-soft" onclick="toggleHint('p-hint-s-2')">💡 Gợi ý</button>
+        </div>
+        <div class="sol-box" id="p-hint-s-2">Hiệu $2$ phần $= 12 \Rightarrow 1$ phần $= 6 \Rightarrow$ Tuổi anh $= 6 \times 5 = 30$ tuổi.</div>
+      <div class="fb-box" id="p-fb-s-2"></div>
+    </div>
+    </section>
+
+    <section class="tab-panel" id="tab-3">
+      <div class="timer-bar">
+        <div class="timer-val">⏰ <span id="q-timer">20:00</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-teal" onclick="startQuizTimer()">▶ Bắt đầu làm bài</button>
+          <button type="button" class="btn btn-soft" onclick="pauseQuizTimer()">⏸ Tạm dừng</button>
+          <button type="button" class="btn btn-soft" onclick="resetQuiz()">🔄 Làm lại</button>
+        </div>
+      </div>
+      
+    <div class="q-card" id="q-card-m-1">
+      <div class="q-head"><span class="q-badge">Câu 1 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Hiệu hai số là $28$, tỉ số là $\dfrac{3}{7}$. Số bé là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-1-0"><input type="radio" name="q-m-1" value="0"><span class="opt-key">A</span><span>$21$</span></label><label class="opt-lbl" id="q-m-1-1"><input type="radio" name="q-m-1" value="1"><span class="opt-key">B</span><span>$49$</span></label><label class="opt-lbl" id="q-m-1-2"><input type="radio" name="q-m-1" value="2"><span class="opt-key">C</span><span>$12$</span></label><label class="opt-lbl" id="q-m-1-3"><input type="radio" name="q-m-1" value="3"><span class="opt-key">D</span><span>$18$</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-1"></div>
+    </div>
+    <div class="q-card" id="q-card-m-2">
+      <div class="q-head"><span class="q-badge">Câu 2 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Số lớn gấp $5$ lần số bé và hơn số bé $48$ đơn vị. Số bé là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-2-0"><input type="radio" name="q-m-2" value="0"><span class="opt-key">A</span><span>$12$</span></label><label class="opt-lbl" id="q-m-2-1"><input type="radio" name="q-m-2" value="1"><span class="opt-key">B</span><span>$60$</span></label><label class="opt-lbl" id="q-m-2-2"><input type="radio" name="q-m-2" value="2"><span class="opt-key">C</span><span>$16$</span></label><label class="opt-lbl" id="q-m-2-3"><input type="radio" name="q-m-2" value="3"><span class="opt-key">D</span><span>$10$</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-2"></div>
+    </div>
+    <div class="q-card" id="q-card-m-3">
+      <div class="q-head"><span class="q-badge">Câu 3 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Chiều dài hơn chiều rộng $15\text{ m}$, chiều rộng bằng $\dfrac{2}{5}$ chiều dài. Chiều dài là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-3-0"><input type="radio" name="q-m-3" value="0"><span class="opt-key">A</span><span>$10\text{ m}$</span></label><label class="opt-lbl" id="q-m-3-1"><input type="radio" name="q-m-3" value="1"><span class="opt-key">B</span><span>$25\text{ m}$</span></label><label class="opt-lbl" id="q-m-3-2"><input type="radio" name="q-m-3" value="2"><span class="opt-key">C</span><span>$20\text{ m}$</span></label><label class="opt-lbl" id="q-m-3-3"><input type="radio" name="q-m-3" value="3"><span class="opt-key">D</span><span>$30\text{ m}$</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-3"></div>
+    </div>
+    <div class="q-card" id="q-card-m-4">
+      <div class="q-head"><span class="q-badge">Câu 4 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Mẹ hơn con $27$ tuổi, tuổi con bằng $\dfrac{1}{4}$ tuổi mẹ. Tuổi mẹ là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-4-0"><input type="radio" name="q-m-4" value="0"><span class="opt-key">A</span><span>$9$ tuổi</span></label><label class="opt-lbl" id="q-m-4-1"><input type="radio" name="q-m-4" value="1"><span class="opt-key">B</span><span>$36$ tuổi</span></label><label class="opt-lbl" id="q-m-4-2"><input type="radio" name="q-m-4" value="2"><span class="opt-key">C</span><span>$32$ tuổi</span></label><label class="opt-lbl" id="q-m-4-3"><input type="radio" name="q-m-4" value="3"><span class="opt-key">D</span><span>$40$ tuổi</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-4"></div>
+    </div>
+    <div class="q-card" id="q-card-m-5">
+      <div class="q-head"><span class="q-badge">Câu 5 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Bao gạo tẻ nặng hơn bao gạo nếp $35\text{ kg}$, gạo nếp bằng $\dfrac{2}{7}$ gạo tẻ. Bao gạo nếp nặng:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-5-0"><input type="radio" name="q-m-5" value="0"><span class="opt-key">A</span><span>$14\text{ kg}$</span></label><label class="opt-lbl" id="q-m-5-1"><input type="radio" name="q-m-5" value="1"><span class="opt-key">B</span><span>$49\text{ kg}$</span></label><label class="opt-lbl" id="q-m-5-2"><input type="radio" name="q-m-5" value="2"><span class="opt-key">C</span><span>$21\text{ kg}$</span></label><label class="opt-lbl" id="q-m-5-3"><input type="radio" name="q-m-5" value="3"><span class="opt-key">D</span><span>$10\text{ kg}$</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-5"></div>
+    </div>
+    <div class="q-card" id="q-card-m-6">
+      <div class="q-head"><span class="q-badge">Câu 6 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Hiệu hai số là $64$, tỉ số là $\dfrac{1}{9}$. Số lớn là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-6-0"><input type="radio" name="q-m-6" value="0"><span class="opt-key">A</span><span>$8$</span></label><label class="opt-lbl" id="q-m-6-1"><input type="radio" name="q-m-6" value="1"><span class="opt-key">B</span><span>$72$</span></label><label class="opt-lbl" id="q-m-6-2"><input type="radio" name="q-m-6" value="2"><span class="opt-key">C</span><span>$64$</span></label><label class="opt-lbl" id="q-m-6-3"><input type="radio" name="q-m-6" value="3"><span class="opt-key">D</span><span>$80$</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-6"></div>
+    </div>
+    <div class="q-card" id="q-card-m-7">
+      <div class="q-head"><span class="q-badge">Câu 7 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Hiệu của hai số là số chẵn lớn nhất có hai chữ số ($98$), tỉ số là $\dfrac{3}{10}$. Số bé là:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-7-0"><input type="radio" name="q-m-7" value="0"><span class="opt-key">A</span><span>$42$</span></label><label class="opt-lbl" id="q-m-7-1"><input type="radio" name="q-m-7" value="1"><span class="opt-key">B</span><span>$140$</span></label><label class="opt-lbl" id="q-m-7-2"><input type="radio" name="q-m-7" value="2"><span class="opt-key">C</span><span>$28$</span></label><label class="opt-lbl" id="q-m-7-3"><input type="radio" name="q-m-7" value="3"><span class="opt-key">D</span><span>$56$</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-7"></div>
+    </div>
+    <div class="q-card" id="q-card-m-8">
+      <div class="q-head"><span class="q-badge">Câu 8 (Trắc nghiệm)</span><span class="q-pts">0,5 điểm</span></div>
+      <div class="q-text">Bình có ít hơn An $18$ viên bi, số bi của Bình bằng $\dfrac{4}{7}$ số bi của An. An có:</div>
+      <div class="opts-grid"><label class="opt-lbl" id="q-m-8-0"><input type="radio" name="q-m-8" value="0"><span class="opt-key">A</span><span>$24$ viên</span></label><label class="opt-lbl" id="q-m-8-1"><input type="radio" name="q-m-8" value="1"><span class="opt-key">B</span><span>$42$ viên</span></label><label class="opt-lbl" id="q-m-8-2"><input type="radio" name="q-m-8" value="2"><span class="opt-key">C</span><span>$36$ viên</span></label><label class="opt-lbl" id="q-m-8-3"><input type="radio" name="q-m-8" value="3"><span class="opt-key">D</span><span>$48$ viên</span></label></div>
+      
+      <div class="fb-box" id="q-fb-m-8"></div>
+    </div>
+    <div class="q-card" id="q-card-tf-1">
+      <div class="q-head"><span class="q-badge">Câu 1 (Đúng / Sai)</span><span class="q-pts">1,5 điểm</span></div>
+      <div class="q-text">Một mảnh đất hình chữ nhật có chiều dài hơn chiều rộng $20\text{ m}$ và chiều rộng bằng $\dfrac{3}{7}$ chiều dài.</div>
+      <div class="tf-row" id="q-tfrow-1-0"><div><strong>a)</strong> Hiệu số phần bằng nhau là $4$ phần.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-1-0" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-1-0" value="0">Sai</label></div></div><div class="tf-row" id="q-tfrow-1-1"><div><strong>b)</strong> Chiều rộng là $15\text{ m}$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-1-1" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-1-1" value="0">Sai</label></div></div><div class="tf-row" id="q-tfrow-1-2"><div><strong>c)</strong> Chiều dài là $35\text{ m}$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-1-2" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-1-2" value="0">Sai</label></div></div><div class="tf-row" id="q-tfrow-1-3"><div><strong>d)</strong> Chu vi mảnh đất là $50\text{ m}$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-1-3" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-1-3" value="0">Sai</label></div></div>
+      
+      <div class="fb-box" id="q-fb-tf-1"></div>
+    </div>
+    <div class="q-card" id="q-card-tf-2">
+      <div class="q-head"><span class="q-badge">Câu 2 (Đúng / Sai)</span><span class="q-pts">1,5 điểm</span></div>
+      <div class="q-text">Hiệu hai số là $60$ và tỉ số là $\dfrac{2}{5}$.</div>
+      <div class="tf-row" id="q-tfrow-2-0"><div><strong>a)</strong> Giá trị $1$ phần là $20$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-2-0" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-2-0" value="0">Sai</label></div></div><div class="tf-row" id="q-tfrow-2-1"><div><strong>b)</strong> Số bé là $40$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-2-1" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-2-1" value="0">Sai</label></div></div><div class="tf-row" id="q-tfrow-2-2"><div><strong>c)</strong> Số lớn là $100$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-2-2" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-2-2" value="0">Sai</label></div></div><div class="tf-row" id="q-tfrow-2-3"><div><strong>d)</strong> Tổng hai số là $120$.</div><div class="tf-btns"><label class="tf-opt"><input type="radio" name="q-tf-2-3" value="1">Đúng</label><label class="tf-opt"><input type="radio" name="q-tf-2-3" value="0">Sai</label></div></div>
+      
+      <div class="fb-box" id="q-fb-tf-2"></div>
+    </div>
+    <div class="q-card" id="q-card-s-1">
+      <div class="q-head"><span class="q-badge">Câu 1 (Điền số)</span><span class="q-pts">1,0 điểm</span></div>
+      <div class="q-text">Hiệu hai số là $72$, tỉ số là $\dfrac{5}{9}$. Tìm số bé:</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input class="short-in" type="text" id="q-in-s-1" placeholder="Nhập đáp số...">
+        <span style="font-weight:800;color:#475569;"></span>
+      </div>
+      
+      <div class="fb-box" id="q-fb-s-1"></div>
+    </div>
+    <div class="q-card" id="q-card-s-2">
+      <div class="q-head"><span class="q-badge">Câu 2 (Điền số)</span><span class="q-pts">1,0 điểm</span></div>
+      <div class="q-text">Hiệu số tuổi của hai ông cháu là $56$ tuổi, tuổi cháu bằng $\dfrac{1}{8}$ tuổi ông. Hỏi cháu bao nhiêu tuổi?</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input class="short-in" type="text" id="q-in-s-2" placeholder="Nhập đáp số...">
+        <span style="font-weight:800;color:#475569;">tuổi</span>
+      </div>
+      
+      <div class="fb-box" id="q-fb-s-2"></div>
+    </div>
+    <div class="q-card" id="q-card-s-3">
+      <div class="q-head"><span class="q-badge">Câu 3 (Điền số)</span><span class="q-pts">1,0 điểm</span></div>
+      <div class="q-text">Kho A có nhiều hơn kho B $45$ tấn thóc, số thóc kho B bằng $\dfrac{4}{9}$ kho A. Hỏi kho A có bao nhiêu tấn thóc?</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input class="short-in" type="text" id="q-in-s-3" placeholder="Nhập đáp số...">
+        <span style="font-weight:800;color:#475569;">tấn</span>
+      </div>
+      
+      <div class="fb-box" id="q-fb-s-3"></div>
+    </div>
+      <div class="grade-panel">
+        <button type="button" class="btn btn-orange" onclick="gradeQuiz()">✅ Nộp bài &amp; Chấm điểm (Thang 10)</button>
+        <div class="score-out" id="quiz-score"></div>
+      </div>
+    </section>
+
+    <div class="nav-bottom">
+      <a class="back-btn" href="bai-38.html">← Bài 38</a>
+      <a class="back-btn" href="bai-40.html">Bài 40 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Trang Học Tập Toán 5 (SGK Kết nối tri thức)</strong> • GV: Phạm Duy Tùng
+  </footer>
+
+<script>
+const LDATA = {"p_mcq": [{"ans": 0, "exp": "Hiệu số phần: $7 - 3 = 4$. Số bé: $36 : 4 \\times 3 = 27$."}, {"ans": 0, "exp": "Hiệu số phần: $4 - 1 = 3$. Tuổi con: $30 : 3 = 10$ tuổi."}], "p_tf": [{"ans": [1, 1, 1, 0], "exp": "Số lớn là $9 \\times 9 = 81$, không phải $72$."}, {"ans": [1, 1, 1, 0], "exp": "Tổng số gà là $28 + 70 = 98$ con."}], "p_short": [{"accept": ["90"], "exp": "Hiệu $3$ phần $\\Rightarrow$ $1$ phần $= 18 \\Rightarrow$ Số lớn $= 18 \\times 5 = 90$."}, {"accept": ["30"], "exp": "Hiệu $2$ phần $= 12 \\Rightarrow 1$ phần $= 6 \\Rightarrow$ Tuổi anh $= 6 \\times 5 = 30$ tuổi."}], "q_mcq": [{"ans": 0, "exp": "$28 : (7-3) \\times 3 = 21$."}, {"ans": 0, "exp": "$48 : (5-1) = 12$."}, {"ans": 1, "exp": "$15 : 3 \\times 5 = 25\\text{ m}$."}, {"ans": 1, "exp": "$27 : 3 \\times 4 = 36$ tuổi."}, {"ans": 0, "exp": "$35 : 5 \\times 2 = 14\\text{ kg}$."}, {"ans": 1, "exp": "$64 : 8 \\times 9 = 72$."}, {"ans": 0, "exp": "$98 : 7 \\times 3 = 42$."}, {"ans": 1, "exp": "$18 : 3 \\times 7 = 42$ viên."}], "q_tf": [{"ans": [1, 1, 1, 0], "exp": "Chu vi là $(35 + 15) \\times 2 = 100\\text{ m}$."}, {"ans": [1, 1, 1, 0], "exp": "Tổng hai số là $40 + 100 = 140$."}], "q_short": [{"accept": ["90"], "exp": "$72 : 4 \\times 5 = 90$."}, {"accept": ["8"], "exp": "$56 : 7 = 8$ tuổi."}, {"accept": ["81"], "exp": "$45 : 5 \\times 9 = 81$ tấn."}]};
+
+function openTab(idx, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p, i) {
+    p.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.tab-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise();
+  }
+}
+
+function toggleSol(id, btn) {
+  const el = document.getElementById(id);
+  const open = el.style.display === 'block';
+  el.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '✨ Xem lời giải chi tiết' : '🔽 Ẩn lời giải';
+  if (!open && window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise([el]);
+  }
+}
+
+function toggleHint(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise([el]);
+  }
+}
+
+function normAns(s) {
+  return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/%/g, '');
+}
+
+function matchShort(val, acceptList) {
+  const nv = normAns(val);
+  if (!nv) return false;
+  for (let i = 0; i < acceptList.length; i++) {
+    if (nv === normAns(acceptList[i])) return true;
+  }
+  return false;
+}
+
+function checkPracticeMCQ(idx) {
+  const q = LDATA.p_mcq[idx - 1];
+  const chosen = document.querySelector('input[name="p-m-' + idx + '"]:checked');
+  const card = document.getElementById('p-card-m-' + idx);
+  const fb = document.getElementById('p-fb-m-' + idx);
+  card.classList.remove('ok', 'no');
+  for (let o = 0; o < 4; o++) {
+    const el = document.getElementById('p-m-' + idx + '-' + o);
+    if (el) el.classList.remove('is-right', 'is-wrong');
+  }
+  const rEl = document.getElementById('p-m-' + idx + '-' + q.ans);
+  if (rEl) rEl.classList.add('is-right');
+  if (chosen && Number(chosen.value) === q.ans) {
+    card.classList.add('ok');
+    fb.innerHTML = '🎉 <strong>Chính xác!</strong> ' + q.exp;
+  } else {
+    card.classList.add('no');
+    if (chosen) {
+      const wEl = document.getElementById('p-m-' + idx + '-' + chosen.value);
+      if (wEl) wEl.classList.add('is-wrong');
+    }
+    fb.innerHTML = '💡 <strong>Chưa đúng rồi:</strong> ' + q.exp;
+  }
+  fb.style.display = 'block';
+  if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([fb]);
+}
+
+function checkPracticeTF(idx) {
+  const q = LDATA.p_tf[idx - 1];
+  let right = 0;
+  for (let s = 0; s < 4; s++) {
+    const chosen = document.querySelector('input[name="p-tf-' + idx + '-' + s + '"]:checked');
+    const row = document.getElementById('p-tfrow-' + idx + '-' + s);
+    if (chosen && Number(chosen.value) === q.ans[s]) {
+      right++;
+      row.style.borderColor = '#22c55e';
+    } else {
+      row.style.borderColor = '#ef4444';
+    }
+  }
+  const card = document.getElementById('p-card-tf-' + idx);
+  const fb = document.getElementById('p-fb-tf-' + idx);
+  card.classList.toggle('ok', right === 4);
+  card.classList.toggle('no', right < 4);
+  fb.innerHTML = (right === 4 ? '🎉 <strong>Đúng cả 4/4 ý!</strong> ' : '💡 <strong>Đúng ' + right + '/4 ý.</strong> ') + q.exp;
+  fb.style.display = 'block';
+  if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([fb]);
+}
+
+function checkPracticeShort(idx) {
+  const q = LDATA.p_short[idx - 1];
+  const val = document.getElementById('p-in-s-' + idx).value;
+  const ok = matchShort(val, q.accept);
+  const card = document.getElementById('p-card-s-' + idx);
+  const fb = document.getElementById('p-fb-s-' + idx);
+  card.classList.toggle('ok', ok);
+  card.classList.toggle('no', !ok);
+  fb.innerHTML = (ok ? '🎉 <strong>Tuyệt vời!</strong> ' : '💡 <strong>Đáp án đúng là ' + q.accept[0] + '.</strong> ') + q.exp;
+  fb.style.display = 'block';
+  if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([fb]);
+}
+
+let qSec = 20 * 60;
+let qTimer = null;
+function renderQTime() {
+  const m = String(Math.floor(qSec / 60)).padStart(2, '0');
+  const s = String(qSec % 60).padStart(2, '0');
+  document.getElementById('q-timer').textContent = m + ':' + s;
+}
+function startQuizTimer() {
+  if (qTimer !== null) return;
+  qTimer = setInterval(function() {
+    if (qSec > 0) { qSec--; renderQTime(); }
+    else { pauseQuizTimer(); gradeQuiz(); }
+  }, 1000);
+}
+function pauseQuizTimer() {
+  if (qTimer !== null) { clearInterval(qTimer); qTimer = null; }
+}
+
+function gradeQuiz() {
+  pauseQuizTimer();
+  let total = 0;
+  for (let i = 1; i <= LDATA.q_mcq.length; i++) {
+    const q = LDATA.q_mcq[i - 1];
+    const chosen = document.querySelector('input[name="q-m-' + i + '"]:checked');
+    const card = document.getElementById('q-card-m-' + i);
+    const fb = document.getElementById('q-fb-m-' + i);
+    card.classList.remove('ok', 'no');
+    for (let o = 0; o < 4; o++) {
+      const el = document.getElementById('q-m-' + i + '-' + o);
+      if (el) el.classList.remove('is-right', 'is-wrong');
+    }
+    const rEl = document.getElementById('q-m-' + i + '-' + q.ans);
+    if (rEl) rEl.classList.add('is-right');
+    if (chosen && Number(chosen.value) === q.ans) {
+      total += 0.5;
+      card.classList.add('ok');
+      fb.innerHTML = '🎉 <strong>Đúng (+0,5đ)!</strong> ' + q.exp;
+    } else {
+      card.classList.add('no');
+      if (chosen) {
+        const wEl = document.getElementById('q-m-' + i + '-' + chosen.value);
+        if (wEl) wEl.classList.add('is-wrong');
+      }
+      fb.innerHTML = '💡 <strong>Chưa đúng:</strong> ' + q.exp;
+    }
+    fb.style.display = 'block';
+  }
+  for (let i = 1; i <= LDATA.q_tf.length; i++) {
+    const q = LDATA.q_tf[i - 1];
+    let right = 0;
+    for (let s = 0; s < 4; s++) {
+      const chosen = document.querySelector('input[name="q-tf-' + i + '-' + s + '"]:checked');
+      const row = document.getElementById('q-tfrow-' + i + '-' + s);
+      if (chosen && Number(chosen.value) === q.ans[s]) { right++; row.style.borderColor = '#22c55e'; }
+      else { row.style.borderColor = '#ef4444'; }
+    }
+    const pts = right === 4 ? 1.5 : (right === 3 ? 1.0 : (right === 2 ? 0.5 : (right === 1 ? 0.25 : 0)));
+    total += pts;
+    const card = document.getElementById('q-card-tf-' + i);
+    const fb = document.getElementById('q-fb-tf-' + i);
+    card.classList.toggle('ok', right === 4);
+    card.classList.toggle('no', right < 4);
+    fb.innerHTML = 'Đúng <strong>' + right + '/4 ý (+' + String(pts).replace('.', ',') + 'đ)</strong>. ' + q.exp;
+    fb.style.display = 'block';
+  }
+  for (let i = 1; i <= LDATA.q_short.length; i++) {
+    const q = LDATA.q_short[i - 1];
+    const val = document.getElementById('q-in-s-' + i).value;
+    const ok = matchShort(val, q.accept);
+    if (ok) total += 1.0;
+    const card = document.getElementById('q-card-s-' + i);
+    const fb = document.getElementById('q-fb-s-' + i);
+    card.classList.toggle('ok', ok);
+    card.classList.toggle('no', !ok);
+    fb.innerHTML = (ok ? '🎉 <strong>Đúng (+1,0đ)!</strong> ' : '💡 <strong>Đáp án: ' + q.accept[0] + '.</strong> ') + q.exp;
+    fb.style.display = 'block';
+  }
+  const out = document.getElementById('quiz-score');
+  const praise = total >= 9 ? 'Xuất sắc quá! 🌟' : (total >= 7 ? 'Làm rất tốt! 👏' : 'Cố gắng luyện thêm nhé! 💪');
+  out.innerHTML = 'Tổng điểm: <strong>' + total.toFixed(2).replace(/\.00$/, '').replace('.', ',') + ' / 10 điểm</strong> — ' + praise;
+  out.style.display = 'block';
+  if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+}
+
+function resetQuiz() {
+  pauseQuizTimer();
+  qSec = 20 * 60;
+  renderQTime();
+  document.getElementById('quiz-score').style.display = 'none';
+  document.querySelectorAll('#tab-3 input[type="radio"]').forEach(function(r) { r.checked = false; });
+  document.querySelectorAll('#tab-3 input[type="text"]').forEach(function(t) { t.value = ''; });
+  document.querySelectorAll('#tab-3 .q-card').forEach(function(c) { c.classList.remove('ok', 'no'); });
+  document.querySelectorAll('#tab-3 .opt-lbl').forEach(function(l) { l.classList.remove('is-right', 'is-wrong'); });
+  document.querySelectorAll('#tab-3 .tf-row').forEach(function(r) { r.style.borderColor = '#e2e8f0'; });
+  document.querySelectorAll('#tab-3 .fb-box').forEach(function(f) { f.style.display = 'none'; });
+}
+
+
+function updateB39() {
+  const H = Number(document.getElementById('b39-diff').value) || 0;
+  let a = Math.max(1, Math.min(8, Number(document.getElementById('b39-a').value) || 1));
+  let b = Math.max(a + 1, Math.min(9, Number(document.getElementById('b39-b').value) || (a + 1)));
+  const parts = b - a;
+  const one = H / parts;
+  const v1 = one * a, v2 = one * b;
+  const fmt = x => Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ',');
+  let bar1 = '', bar2 = '';
+  for (let i = 0; i < a; i++) bar1 += '<span style="display:inline-block;width:32px;height:14px;background:#14b8a6;border:2px solid #0f766e;margin-right:3px;border-radius:4px;"></span>';
+  for (let i = 0; i < b; i++) bar2 += '<span style="display:inline-block;width:32px;height:14px;background:' + (i < a ? '#fb923c' : '#ef4444') + ';border:2px solid #991b1b;margin-right:3px;border-radius:4px;"></span>';
+  document.getElementById('b39-out').innerHTML =
+    '<p><strong>Số bé (' + a + ' phần):</strong> ' + bar1 + '</p>' +
+    '<p><strong>Số lớn (' + b + ' phần):</strong> ' + bar2 + ' <em style="color:#dc2626;">(phần đỏ là Hiệu)</em></p>' +
+    '<p>Hiệu số phần bằng nhau: <strong>' + b + ' − ' + a + ' = ' + parts + ' phần</strong> → Giá trị 1 phần: <strong>' + fmt(one) + '</strong></p>' +
+    '<p style="color:#c2410c;font-weight:900;font-size:19.5px;">⇒ Số bé = ' + fmt(v1) + ' &nbsp;|&nbsp; Số lớn = ' + fmt(v2) + '</p>';
+}
+updateB39();
+
+</script>
+</body>
+</html>

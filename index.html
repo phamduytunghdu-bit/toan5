@@ -228,6 +228,27 @@ window.MathJax = {
     font-weight: 700;
   }
   .lesson-row:last-child { border-bottom: none; }
+  .lesson-link {
+    text-decoration: none;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 4px 8px;
+    border-radius: 12px;
+    transition: background 0.15s;
+  }
+  .lesson-link:hover { background: #f0fdfa; color: #0f766e; }
+  .go-pill {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 13px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
   .soon-pill {
     background: #f1f5f9;
     color: #64748b;
@@ -296,7 +317,7 @@ window.MathJax = {
       <p>Bộ 5 đề ôn tập Học kỳ 1 chuẩn Thông báo 7577/TB-SGDĐT Thanh Hóa (kèm video chữa bài chi tiết), toàn bộ bài học Học kỳ 2 (Chủ đề 7–12), Đề ôn Cuối HK2 và Kho tài liệu Toán 5.</p>
       <div class="hero-stats">
         <span class="stat-pill">✅ 5 đề Ôn HK1 + 5 Video chữa</span>
-        <span class="stat-pill">📘 6 Chủ đề HK2 (Bài 36–75)</span>
+        <span class="stat-pill">📘 Chủ đề 7 HK2 đã mở (Bài 36–44)</span>
         <span class="stat-pill">🏆 Đề ôn Cuối HK2</span>
         <span class="stat-pill">📂 Kho tài liệu Toán 5</span>
       </div>
@@ -369,12 +390,12 @@ window.MathJax = {
               <span class="topic-icon">📊</span>
               <div>
                 <div class="topic-name">Chủ đề 7: Tỉ số và các bài toán liên quan</div>
-                <div class="topic-meta">9 bài học • Mẫu 4 phần tương tác</div>
+                <div class="topic-meta">9 bài học • Đã mở khóa đầy đủ 4 phần tương tác</div>
               </div>
             </div>
-            <span class="topic-status">Đợt tiếp theo</span>
+            <span class="topic-status" style="background:#0d9488;color:#fff;border-color:#0d9488;">✅ Đã mở 9/9 bài</span>
           </summary>
-          <ul class="lesson-list"><li class="lesson-row"><span>Bài 36. Tỉ số. Tỉ số phần trăm</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 37. Tỉ lệ bản đồ và ứng dụng</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 38. Tìm hai số khi biết tổng và tỉ số của hai số đó</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 39. Tìm hai số khi biết hiệu và tỉ số của hai số đó</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 40. Tìm tỉ số phần trăm của hai số</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 41. Tìm giá trị phần trăm của một số</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 42. Máy tính cầm tay</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 43. Thực hành và trải nghiệm sử dụng máy tính cầm tay</span><span class="soon-pill">Sắp mở</span></li><li class="lesson-row"><span>Bài 44. Luyện tập chung</span><span class="soon-pill">Sắp mở</span></li></ul>
+          <ul class="lesson-list"><li class="lesson-row"><a class="lesson-link" href="hk2/bai-36.html"><span>Bài 36. Tỉ số. Tỉ số phần trăm</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-37.html"><span>Bài 37. Tỉ lệ bản đồ và ứng dụng</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-38.html"><span>Bài 38. Tìm hai số khi biết tổng và tỉ số của hai số đó</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-39.html"><span>Bài 39. Tìm hai số khi biết hiệu và tỉ số của hai số đó</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-40.html"><span>Bài 40. Tìm tỉ số phần trăm của hai số</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-41.html"><span>Bài 41. Tìm giá trị phần trăm của một số</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-42.html"><span>Bài 42. Máy tính cầm tay</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-43.html"><span>Bài 43. Thực hành và trải nghiệm sử dụng máy tính cầm tay</span><span class="go-pill">Học ngay →</span></a></li><li class="lesson-row"><a class="lesson-link" href="hk2/bai-44.html"><span>Bài 44. Luyện tập chung</span><span class="go-pill">Học ngay →</span></a></li></ul>
         </details>
         <details class="topic-card" style="--accent:#ea580c;--tbg:#fff7ed;--tbd:#fed7aa;" >
           <summary class="topic-head">
